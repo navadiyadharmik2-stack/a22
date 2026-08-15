@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Saree Dalali & Vyapar Manager</title>
+
+    <meta name="description"
+          content="Saree Dalali & Vyapar Manager - Purchase, Sale, GR Return, Ledger, Stock, Profit and Reports">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6fa;
+            color: #1f2937;
+        }
+
+        /* ================= HEADER ================= */
+
+        .topbar {
+            height: 72px;
+            background: #111827;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 28px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #d4af37, #f7d774);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #111827;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .brand h1 {
+            font-size: 19px;
+        }
+
+        .brand span {
+            display: block;
+            color: #9ca3af;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .date-box {
+            color: #d1d5db;
+            font-size: 13px;
+            padding-right: 12px;
+        }
+
+        .top-btn {
+            border: 1px solid #374151;
+            background: #1f2937;
+            color: white;
+            padding: 9px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* ================= LAYOUT ================= */
+
+        .layout {
+            display: flex;
+            min-height: calc(100vh - 72px);
+        }
+
+        .sidebar {
+            width: 245px;
+            background: white;
+            border-right: 1px solid #e5e7eb;
+            padding: 20px 14px;
+            position: fixed;
+            top: 72px;
+            bottom: 0;
+            overflow-y: auto;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #9ca3af;
+            text-transform: uppercase;
+            padding: 10px 13px;
+            letter-spacing: 1px;
+        }
+
+        .menu-item {
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: left;
+            padding: 12px 14px;
+            margin-bottom: 4px;
+            border-radius: 9px;
+            cursor: pointer;
+            color: #4b5563;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .menu-item:hover,
+        .menu-item.active {
+            background: #111827;
+            color: white;
+        }
+
+        .menu-item .icon {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main {
+            margin-left: 245px;
+            width: calc(100% - 245px);
+            padding: 26px;
+        }
+
+        /* ================= PAGE ================= */
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .page-title h2 {
+            font-size: 25px;
+            color: #111827;
+        }
+
+        .page-title p {
+            margin-top: 5px;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .primary-btn {
+            border: none;
+            background: #111827;
+            color: white;
+            padding: 11px 18px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .primary-btn:hover {
+            background: #374151;
+        }
+
+        /* ================= STAT CARDS ================= */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 17px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.03);
+        }
+
+        .stat-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-name {
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f3f4f6;
+        }
+
+        .stat-value {
+            font-size: 25px;
+            font-weight: 700;
+            margin-top: 12px;
+            color: #111827;
+        }
+
+        .profit {
+            color: #059669;
+        }
+
+        .danger {
+            color: #dc2626;
+        }
+
+        /* ================= GRID ================= */
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .card-header h3 {
+            font-size: 16px;
+        }
+
+        .view-all {
+            border: none;
+            background: none;
+            color: #2563eb;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* ================= TABLE ================= */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #f9fafb;
+            color: #6b7280;
+            font-size: 12px;
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+
+        tr:hover td {
+            background: #fafafa;
+        }
+
+        .badge {
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .badge-green {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .badge-red {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .badge-yellow {
+            background: #fef3c7;
+            color: #a16207;
+        }
+
+        .badge-blue {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        /* ================= QUICK ACTIONS ================= */
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .quick-btn {
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            padding: 16px;
+            border-radius: 11px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .quick-btn:hover {
+            border-color: #111827;
+            transform: translateY(-1px);
+        }
+
+        .quick-btn strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .quick-btn span {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* ================= FORM ================= */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 17px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            border: 1px solid #d1d5db;
+            padding: 11px 12px;
+            border-radius: 8px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #111827;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        .form-footer {
+            margin-top: 22px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .secondary-btn {
+            border: 1px solid #d1d5db;
+            background: white;
+            padding: 10px 17px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* ================= PROFIT BOX ================= */
+
+        .profit-box {
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .profit-box h4 {
+            color: #047857;
+            margin-bottom: 10px;
+        }
+
+        .profit-number {
+            font-size: 30px;
+            font-weight: 800;
+            color: #059669;
+        }
+
+        /* ================= SEARCH ================= */
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 11px 13px;
+        }
+
+        .filter-select {
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 0 12px;
+        }
+
+        /* ================= MODAL ================= */
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.55);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-box {
+            width: min(700px, 100%);
+            max-height: 90vh;
+            overflow-y: auto;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .close {
+            border: none;
+            background: #f3f4f6;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        /* ================= MOBILE ================= */
+
+        .mobile-menu {
+            display: none;
+        }
+
+        @media(max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 800px) {
+
+            .sidebar {
+                display: none;
+            }
+
+            .sidebar.mobile-open {
+                display: block;
+                width: 260px;
+                z-index: 200;
+            }
+
+            .main {
+                margin-left: 0;
+                width: 100%;
+                padding: 16px;
+            }
+
+            .mobile-menu {
+                display: block;
+                border: none;
+                background: #1f2937;
+                color: white;
+                font-size: 20px;
+                cursor: pointer;
+            }
+
+            .topbar {
+                padding: 0 15px;
+            }
+
+            .date-box {
+                display: none;
+            }
+
+            .brand h1 {
+                font-size: 15px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-value {
+                font-size: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .page-header .primary-btn {
+                padding: 9px 12px;
+            }
+        }
+
+        @media(max-width: 500px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+
+            .top-actions .top-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- ================= TOPBAR ================= -->
+
+<header class="topbar">
+
+    <div class="brand">
+        <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+
+        <div class="brand-icon">₹</div>
+
+        <div>
+            <h1>Saree Dalali & Vyapar Manager</h1>
+            <span>Smart Business Accounting System</span>
+        </div>
+    </div>
+
+    <div class="top-actions">
+        <div class="date-box" id="currentDate"></div>
+
+        <button class="top-btn" onclick="exportCSV()">
+            ⬇ Export
+        </button>
+
+        <button class="top-btn" onclick="backupData()">
+            💾 Backup
+        </button>
+    </div>
+
+</header>
+
+
+<div class="layout">
+
+<!-- ================= SIDEBAR ================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="menu-title">Main Menu</div>
+
+    <button class="menu-item active" onclick="showPage('dashboard', this)">
+        <span class="icon">📊</span>
+        Dashboard
+    </button>
+
+    <button class="menu-item" onclick="showPage('deal', this)">
+        <span class="icon">📝</span>
+        नया सौदा
+    </button>
+
+    <button class="menu-item" onclick="showPage('purchase', this)">
+        <span class="icon">📥</span>
+        Purchase
+    </button>
+
+    <button class="menu-item" onclick="showPage('sale', this)">
+        <span class="icon">📤</span>
+        Sale
+    </button>
+
+    <button class="menu-item" onclick="showPage('return', this)">
+        <span class="icon">🔄</span>
+        GR / Return
+    </button>
+
+
+    <div class="menu-title">Accounts</div>
+
+    <button class="menu-item" onclick="showPage('ledger', this)">
+        <span class="icon">📒</span>
+        Parties Ledger
+    </button>
+
+    <button class="menu-item" onclick="showPage('payments', this)">
+        <span class="icon">💰</span>
+        Payments
+    </button>
+
+
+    <div class="menu-title">Inventory</div>
+
+    <button class="menu-item" onclick="showPage('stock', this)">
+        <span class="icon">📦</span>
+        Stock
+    </button>
+
+    <button class="menu-item" onclick="showPage('products', this)">
+        <span class="icon">👗</span>
+        Products
+    </button>
+
+
+    <div class="menu-title">Reports</div>
+
+    <button class="menu-item" onclick="showPage('reports', this)">
+        <span class="icon">📈</span>
+        Reports
+    </button>
+
+    <button class="menu-item" onclick="showPage('settings', this)">
+        <span class="icon">⚙️</span>
+        Settings
+    </button>
+
+</aside>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="main">
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<section class="page active" id="dashboard">
+
+    <div class="page-header">
+        <div class="page-title">
+            <h2>Business Dashboard</h2>
+            <p>आज के व्यापार की पूरी जानकारी एक जगह</p>
+        </div>
+
+        <button class="primary-btn" onclick="showPageById('deal')">
+            + नया सौदा
+        </button>
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-name">Total Purchase</span>
+                <span class="stat-icon">📥</span>
+            </div>
+            <div class="stat-value" id="totalPurchase">
+                ₹8,500
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-name">Total Sale</span>
+                <span class="stat-icon">📤</span>
+            </div>
+            <div class="stat-value" id="totalSale">
+                ₹12,500
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-name">Net Profit</span>
+                <span class="stat-icon">📈</span>
+            </div>
+            <div class="stat-value profit" id="totalProfit">
+                + ₹4,000
+            </div>
+        </div>
+
+
+        <div class="stat-card">
+            <div class="stat-top">
+                <span class="stat-name">Outstanding</span>
+                <span class="stat-icon">💳</span>
+            </div>
+            <div class="stat-value danger">
+                ₹18,750
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="grid-2">
+
+        <!-- RECENT DEALS -->
+
+        <div class="card">
+
+            <div class="card-header">
+                <h3>Recent Deals</h3>
+                <button class="view-all">View All</button>
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Party</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Profit</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>15/08/26</td>
+                            <td>Yamuna Saree</td>
+                            <td>Cow Flower Lagdi</td>
+                            <td>10</td>
+                            <td class="profit">₹4,000</td>
+                            <td>
+                                <span class="badge badge-green">Completed</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>15/08/26</td>
+                            <td>Navratri Mirror</td>
+                            <td>Golden Trussle</td>
+                            <td>10</td>
+                            <td class="profit">₹3,500</td>
+                            <td>
+                                <span class="badge badge-yellow">Pending</span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>14/08/26</td>
+                            <td>Ganesh Saree</td>
+                            <td>Black Ajrakh</td>
+                            <td>5</td>
+                            <td class="profit">₹2,250</td>
+                            <td>
+                                <span class="badge badge-green">Completed</span>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUICK ACTIONS -->
+
+        <div class="card">
+
+            <div class="card-header">
+                <h3>Quick Actions</h3>
+            </div>
+
+            <div class="quick-actions">
+
+                <button class="quick-btn" onclick="showPageById('deal')">
+                    <strong>📝 New Deal</strong>
+                    <span>Purchase + Sale Entry</span>
+                </button>
+
+                <button class="quick-btn" onclick="showPageById('return')">
+                    <strong>🔄 GR Return</strong>
+                    <span>Goods return entry</span>
+                </button>
+
+                <button class="quick-btn" onclick="showPageById('ledger')">
+                    <strong>📒 Party Ledger</strong>
+                    <span>Customer / Supplier account</span>
+                </button>
+
+                <button class="quick-btn" onclick="printInvoice()">
+                    <strong>🖨 Invoice</strong>
+                    <span>Print professional challan</span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PROFIT SUMMARY -->
+
+    <div class="card">
+
+        <div class="card-header">
+            <h3>Today's Business Summary</h3>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Particular</th>
+                        <th>Quantity</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Total Purchase</td>
+                        <td>10 Pcs</td>
+                        <td>₹8,500</td>
+                    </tr>
+
+                    <tr>
+                        <td>Total Sale</td>
+                        <td>10 Pcs</td>
+                        <td>₹12,500</td>
+                    </tr>
+
+                    <tr>
+                        <td>GR Return</td>
+                        <td>0 Pcs</td>
+                        <td>₹0</td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Net Profit</strong></td>
+                        <td>10 Pcs</td>
+                        <td class="profit">
+                            <strong>₹4,000</strong>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= NEW DEAL ================= -->
+
+<section class="page" id="deal">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            <h2>नया सौदा Entry</h2>
+            <p>Purchase और Sale को एक ही Deal में manage करें</p>
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Deal Date</label>
+                <input type="date" id="dealDate">
+            </div>
+
+            <div class="form-group">
+                <label>Supplier / Mill</label>
+                <input type="text" id="supplier" placeholder="Supplier Name">
+            </div>
+
+            <div class="form-group">
+                <label>Customer / Retailer</label>
+                <input type="text" id="customer" placeholder="Customer Name">
+            </div>
+
+            <div class="form-group">
+                <label>Product / Saree Name</label>
+                <input type="text" id="product" placeholder="Product Name">
+            </div>
+
+            <div class="form-group">
+                <label>SKU / Product Code</label>
+                <input type="text" id="sku" placeholder="SKU-001">
+            </div>
+
+            <div class="form-group">
+                <label>Quantity (Pcs)</label>
+                <input type="number" id="qty" value="1" min="1" oninput="calculateProfit()">
+            </div>
+
+            <div class="form-group">
+                <label>Purchase Rate / Pcs</label>
+                <input type="number" id="purchaseRate" placeholder="₹850"
+                       oninput="calculateProfit()">
+            </div>
+
+            <div class="form-group">
+                <label>Sale Rate / Pcs</label>
+                <input type="number" id="saleRate" placeholder="₹1250"
+                       oninput="calculateProfit()">
+            </div>
+
+            <div class="form-group">
+                <label>Payment Status</label>
+                <select>
+                    <option>Pending</option>
+                    <option>Paid</option>
+                    <option>Partial</option>
+                </select>
+            </div>
+
+        </div>
+
+
+        <div class="profit-box">
+
+            <h4>Live Profit Calculation</h4>
+
+            <div class="profit-number" id="liveProfit">
+                + ₹0
+            </div>
+
+            <p id="profitDetails">
+                Purchase ₹0 | Sale ₹0 | Profit ₹0 / Pcs
+            </p>
+
+        </div>
+
+
+        <div class="form-footer">
+
+            <button class="secondary-btn" onclick="resetDeal()">
+                Reset
+            </button>
+
+            <button class="primary-btn" onclick="saveDeal()">
+                Save Deal
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PURCHASE ================= -->
+
+<section class="page" id="purchase">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            <h2>Purchase</h2>
+            <p>Supplier से खरीदा गया माल</p>
+        </div>
+
+        <button class="primary-btn" onclick="openModal('purchaseModal')">
+            + Add Purchase
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search supplier, product or SKU...">
+
+            <select class="filter-select">
+                <option>All Dates</option>
+                <option>Today</option>
+                <option>This Month</option>
+            </select>
+        </div>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Supplier</th>
+                        <th>Product</th>
+                        <th>SKU</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>15/08/26</td>
+                        <td>ABC Mill</td>
+                        <td>Cow Flower Lagdi</td>
+                        <td>CF-001</td>
+                        <td>10</td>
+                        <td>₹850</td>
+                        <td>₹8,500</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SALE ================= -->
+
+<section class="page" id="sale">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            <h2>Sale</h2>
+            <p>Customer को बेचा गया माल</p>
+        </div>
+
+        <button class="primary-btn">
+            + Add Sale
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Sale Rate</th>
+                        <th>Total</th>
+                        <th>Profit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>15/08/26</td>
+                        <td>Yamuna Saree</td>
+                        <td>Cow Flower Lagdi</td>
+                        <td>10</td>
+                        <td>₹1,250</td>
+                        <td>₹12,500</td>
+                        <td class="profit">₹4,000</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= RETURN ================= -->
+
+<section class="page" id="return">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            <h2>GR / Goods Return</h2>
+            <p>Customer द्वारा वापस आया माल</p>
+        </div>
+
+        <button class="primary-btn" onclick="openModal('returnModal')">
+            + Add GR Return
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="profit-box">
+
+            <h4>Example: 10 में से 2 Saree Return</h4>
+
+            <div class="profit-number danger">
+                - ₹800 Profit
+            </div>
+
+            <p>
+                Sale Deduction: ₹2,500 |
+                Purchase Deduction: ₹1,700 |
+                Net Profit Deduction: ₹800
+            </p>
+
+        </div>
+
+
+        <br>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Original Deal</th>
+                        <th>Return Qty</th>
+                        <th>Sale Deduction</th>
+                        <th>Profit Deduction</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>15/08/26</td>
+                        <td>Yamuna Saree</td>
+                        <td>DEAL-001</td>
+                        <td>2</td>
+                        <td class="danger">-₹2,500</td>
+                        <td class="danger">-₹800</td>
+                        <td>Colour Mismatch</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= LEDGER ================= -->
+
+<section class="page" id="ledger">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            <h2>Parties Ledger</h2>
+            <p>Customer और Supplier का पूरा हिसाब</p>
+        </div>
+
+        <button class="primary-btn">
+            + Add Party
+        </button>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-name">Supplier Payable</div>
+            <div class="stat-value danger">₹22,500</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-name">Customer Receivable</div>
+            <div class="stat-value profit">₹41,250</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-name">Total Parties</div>
+            <div class="stat-value">28</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-name">Today's Collection</div>
+            <div class="stat-value">₹8,500</div>
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Party Name</th>
+                        <th>Type</th>
+                        <th>Purchase</th>
+                        <th>Sale</th>
+                        <th>Received</th>
+                        <th>Paid</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Yamuna Saree</td>
+                        <td><span class="badge badge-blue">Customer</span></td>
+                        <td>₹0</td>
+                        <td>₹12,500</td>
+                        <td>₹5,000</td>
+                        <td>₹0</td>
+                        <td class="danger">₹7,500</td>
+                    </tr>
+
+                    <tr>
+                        <td>ABC Mill</td>
+                        <td><span class="badge badge-yellow">Supplier</span></td>
+                        <td>₹8,500</td>
+                        <td>₹0</td>
+                        <td>₹0</td>
+                        <td>₹3,000</td>
+                        <td class="danger">₹5,500</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PAYMENTS ================= -->
+
+<section class="page" id="payments">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            <h2>Payments</h2>
+            <p>Received और Paid amount manage करें</p>
+        </div>
+
+        <button class="primary-btn">
+            + Payment Entry
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Party</th>
+                        <th>Type</th>
+                        <th>Mode</th>
+                        <th>Amount</th>
+                        <th>Note</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>15/08/26</td>
+                        <td>Yamuna Saree</td>
+                        <td><span class="badge badge-green">Received</span></td>
+                        <td>UPI</td>
+                        <td>₹5,000</td>
+                        <td>Advance</td>
+                    </tr>
+
+                    <tr>
+                        <td>15/08/26</td>
+                        <td>ABC Mill</td>
+                        <td><span class="badge badge-red">Paid</span></td>
+                        <td>Bank</td>
+                        <td>₹3,000</td>
+                        <td>Purchase Payment</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= STOCK ================= -->
+
+<section class="page" id="stock">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            <h2>Stock Management</h2>
+            <p>Available saree stock</p>
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="search-bar">
+            <input type="text" placeholder="Search Product / SKU / Colour...">
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Product</th>
+                        <th>Colour</th>
+                        <th>Purchase</th>
+                        <th>Sale</th>
+                        <th>Available</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>CF-001</td>
+                        <td>Cow Flower Lagdi</td>
+                        <td>Pink</td>
+                        <td>₹850</td>
+                        <td>₹1,250</td>
+                        <td>8 Pcs</td>
+                        <td>
+                            <span class="badge badge-green">In Stock</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>GT-002</td>
+                        <td>Golden Trussle</td>
+                        <td>Golden</td>
+                        <td>₹950</td>
+                        <td>₹1,300</td>
+                        <td>3 Pcs</td>
+                        <td>
+                            <span class="badge badge-yellow">Low Stock</span>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= PRODUCTS ================= -->
+
+<section class="page" id="products">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            <h2>Products</h2>
+            <p>Saree catalogue और product master</p>
+        </div>
+
+        <button class="primary-btn">
+            + Add Product
+        </button>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>SKU</th>
+                        <th>Product Name</th>
+                        <th>Category</th>
+                        <th>Colour</th>
+                        <th>Purchase Rate</th>
+                        <th>Sale Rate</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>CF-001</td>
+                        <td>Cow Flower Lagdi</td>
+                        <td>Saree</td>
+                        <td>Pink</td>
+                        <td>₹850</td>
+                        <td>₹1,250</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= REPORTS ================= -->
+
+<section class="page" id="reports">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            <h2>Business Reports</h2>
+            <p>व्यापार का पूरा analysis</p>
+        </div>
+
+        <button class="primary-btn" onclick="exportCSV()">
+            Export CSV
+        </button>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-name">Monthly Sale</div>
+            <div class="stat-value">₹2,45,500</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-name">Monthly Purchase</div>
+            <div class="stat-value">₹1,72,800</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-name">Gross Profit</div>
+            <div class="stat-value profit">₹72,700</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-name">GR Deduction</div>
+            <div class="stat-value danger">₹8,400</div>
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="card-header">
+            <h3>Profit Report</h3>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Deal</th>
+                        <th>Purchase</th>
+                        <th>Sale</th>
+                        <th>GR Deduction</th>
+                        <th>Net Profit</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>DEAL-001</td>
+                        <td>₹8,500</td>
+                        <td>₹12,500</td>
+                        <td>₹0</td>
+                        <td class="profit">₹4,000</td>
+                    </tr>
+
+                    <tr>
+                        <td>DEAL-002</td>
+                        <td>₹9,500</td>
+                        <td>₹13,000</td>
+                        <td>₹800</td>
+                        <td class="profit">₹2,700</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SETTINGS ================= -->
+
+<section class="page" id="settings">
+
+    <div class="page-header">
+
+        <div class="page-title">
+            <h2>Settings</h2>
+            <p>Business software settings</p>
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Business Name</label>
+                <input type="text" value="Saree Dalali & Vyapar Manager">
+            </div>
+
+            <div class="form-group">
+                <label>Mobile Number</label>
+                <input type="text" placeholder="+91 XXXXX XXXXX">
+            </div>
+
+            <div class="form-group">
+                <label>GST Number</label>
+                <input type="text" placeholder="GSTIN">
+            </div>
+
+            <div class="form-group full">
+                <label>Business Address</label>
+                <textarea rows="3"></textarea>
+            </div>
+
+        </div>
+
+        <div class="form-footer">
+
+            <button class="primary-btn">
+                Save Settings
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+</main>
+
+</div>
+
+
+<!-- ================= PURCHASE MODAL ================= -->
+
+<div class="modal" id="purchaseModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2>Add Purchase</h2>
+            <button class="close" onclick="closeModal('purchaseModal')">×</button>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date">
+            </div>
+
+            <div class="form-group">
+                <label>Supplier</label>
+                <input type="text">
+            </div>
+
+            <div class="form-group">
+                <label>Product</label>
+                <input type="text">
+            </div>
+
+            <div class="form-group">
+                <label>Quantity</label>
+                <input type="number">
+            </div>
+
+            <div class="form-group">
+                <label>Purchase Rate</label>
+                <input type="number">
+            </div>
+
+            <div class="form-group">
+                <label>Bill No.</label>
+                <input type="text">
+            </div>
+
+        </div>
+
+        <div class="form-footer">
+
+            <button class="secondary-btn"
+                    onclick="closeModal('purchaseModal')">
+                Cancel
+            </button>
+
+            <button class="primary-btn">
+                Save Purchase
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= RETURN MODAL ================= -->
+
+<div class="modal" id="returnModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2>GR / Return Entry</h2>
+            <button class="close" onclick="closeModal('returnModal')">×</button>
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Return Date</label>
+                <input type="date">
+            </div>
+
+            <div class="form-group">
+                <label>Original Deal</label>
+                <select>
+                    <option>DEAL-001 - Yamuna Saree</option>
+                    <option>DEAL-002 - Navratri Mirror</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Return Quantity</label>
+                <input type="number" min="1" value="1">
+            </div>
+
+            <div class="form-group">
+                <label>Return Reason</label>
+                <select>
+                    <option>Defective</option>
+                    <option>Colour Mismatch</option>
+                    <option>Design Issue</option>
+                    <option>Customer Return</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <div class="form-group full">
+                <label>Notes</label>
+                <textarea rows="3"
+                          placeholder="Return details..."></textarea>
+            </div>
+
+        </div>
+
+        <div class="form-footer">
+
+            <button class="secondary-btn"
+                    onclick="closeModal('returnModal')">
+                Cancel
+            </button>
+
+            <button class="primary-btn"
+                    onclick="saveReturn()">
+                Save GR Return
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+    /* ================= DATE ================= */
+
+    const today = new Date();
+
+    document.getElementById("currentDate").innerText =
+        today.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        });
+
+    document.getElementById("dealDate").value =
+        today.toISOString().split("T")[0];
+
+
+    /* ================= NAVIGATION ================= */
+
+    function showPage(pageId, button) {
+
+        document.querySelectorAll(".page").forEach(page => {
+            page.classList.remove("active");
+        });
+
+        const selectedPage = document.getElementById(pageId);
+
+        if (selectedPage) {
+            selectedPage.classList.add("active");
+        }
+
+        document.querySelectorAll(".menu-item").forEach(item => {
+            item.classList.remove("active");
+        });
+
+        if (button) {
+            button.classList.add("active");
+        }
+
+        document.getElementById("sidebar").classList.remove("mobile-open");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+
+    function showPageById(pageId) {
+
+        const button = document.querySelector(
+            `.menu-item[onclick*="'${pageId}'"]`
+        );
+
+        showPage(pageId, button);
+    }
+
+
+    /* ================= MOBILE SIDEBAR ================= */
+
+    function toggleSidebar() {
+
+        document
+            .getElementById("sidebar")
+            .classList.toggle("mobile-open");
+    }
+
+
+    /* ================= PROFIT CALCULATION ================= */
+
+    function calculateProfit() {
+
+        const qty =
+            Number(document.getElementById("qty").value) || 0;
+
+        const purchase =
+            Number(document.getElementById("purchaseRate").value) || 0;
+
+        const sale =
+            Number(document.getElementById("saleRate").value) || 0;
+
+        const totalPurchase = purchase * qty;
+
+        const totalSale = sale * qty;
+
+        const totalProfit = totalSale - totalPurchase;
+
+        const perPiece = sale - purchase;
+
+
+        document.getElementById("liveProfit").innerText =
+            (totalProfit >= 0 ? "+ ₹" : "- ₹") +
+            Math.abs(totalProfit).toLocaleString("en-IN");
+
+
+        document.getElementById("profitDetails").innerText =
+            "Purchase ₹" +
+            totalPurchase.toLocaleString("en-IN") +
+            " | Sale ₹" +
+            totalSale.toLocaleString("en-IN") +
+            " | Profit ₹" +
+            perPiece.toLocaleString("en-IN") +
+            " / Pcs";
+    }
+
+
+    /* ================= SAVE DEAL ================= */
+
+    function saveDeal() {
+
+        const supplier =
+            document.getElementById("supplier").value;
+
+        const customer =
+            document.getElementById("customer").value;
+
+        const product =
+            document.getElementById("product").value;
+
+        const qty =
+            Number(document.getElementById("qty").value);
+
+        if (!supplier || !customer || !product || !qty) {
+
+            alert("Please fill Supplier, Customer, Product and Quantity.");
+
+            return;
+        }
+
+        alert(
+            "Deal Saved Successfully!\n\n" +
+            "Supplier: " + supplier +
+            "\nCustomer: " + customer +
+            "\nProduct: " + product +
+            "\nQuantity: " + qty + " Pcs"
+        );
+
+    }
+
+
+    /* ================= RESET DEAL ================= */
+
+    function resetDeal() {
+
+        document.getElementById("supplier").value = "";
+        document.getElementById("customer").value = "";
+        document.getElementById("product").value = "";
+        document.getElementById("sku").value = "";
+        document.getElementById("qty").value = 1;
+        document.getElementById("purchaseRate").value = "";
+        document.getElementById("saleRate").value = "";
+
+        calculateProfit();
+    }
+
+
+    /* ================= MODAL ================= */
+
+    function openModal(id) {
+
+        document
+            .getElementById(id)
+            .classList.add("show");
+    }
+
+
+    function closeModal(id) {
+
+        document
+            .getElementById(id)
+            .classList.remove("show");
+    }
+
+
+    window.addEventListener("click", function(event) {
+
+        if (event.target.classList.contains("modal")) {
+            event.target.classList.remove("show");
+        }
+
+    });
+
+
+    /* ================= RETURN ================= */
+
+    function saveReturn() {
+
+        closeModal("returnModal");
+
+        alert(
+            "GR Return Saved Successfully!\n\n" +
+            "Purchase Cost, Sale Amount और Profit automatically deduct होंगे."
+        );
+
+    }
+
+
+    /* ================= PRINT ================= */
+
+    function printInvoice() {
+
+        window.print();
+
+    }
+
+
+    /* ================= CSV EXPORT ================= */
+
+    function exportCSV() {
+
+        const data = [
+            ["Date", "Party", "Product", "Qty", "Purchase Rate", "Sale Rate", "Profit"],
+            ["15/08/26", "Yamuna Saree", "Cow Flower Lagdi", 10, 850, 1250, 4000],
+            ["15/08/26", "Navratri Mirror", "Golden Trussle", 10, 950, 1300, 3500]
+        ];
+
+        let csvContent =
+            data.map(row => row.join(",")).join("\n");
+
+        const blob = new Blob(
+            [csvContent],
+            { type: "text/csv;charset=utf-8;" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+            "saree_vyapar_report.csv";
+
+        link.click();
+
+        URL.revokeObjectURL(url);
+    }
+
+
+    /* ================= BACKUP ================= */
+
+    function backupData() {
+
+        const backup = {
+            business: "Saree Dalali & Vyapar Manager",
+            backupDate: new Date().toISOString(),
+            version: "1.0"
+        };
+
+        const blob = new Blob(
+            [JSON.stringify(backup, null, 4)],
+            { type: "application/json" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download =
+            "saree_vyapar_backup.json";
+
+        link.click();
+
+        URL.revokeObjectURL(url);
+    }
+
+
+    /* ================= ESC KEY ================= */
+
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "Escape") {
+
+            document
+                .querySelectorAll(".modal")
+                .forEach(modal => {
+                    modal.classList.remove("show");
+                });
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
